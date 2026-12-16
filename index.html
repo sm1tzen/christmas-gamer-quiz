@@ -1,20 +1,309 @@
+
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas Gamer Challenge</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Gamer Challenge 2026</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    color-scheme: dark;
+    --gold: #edcc8e;
+    --muted: #a9b9ac;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 50% 0%, #294739 0%, transparent 50%),
+      linear-gradient(145deg, #132820, #090f11 76%);
+    color: #f7f4ea;
+    font-family: system-ui, "Segoe UI", sans-serif;
+  }
+
+  .shell {
+    position: relative;
+    width: min(calc(100% - 32px), 980px);
+    margin: auto;
+    padding: 48px 0 40px;
+    text-align: center;
+  }
+
+  /* Різдвяна гірлянда */
+
+  .lights {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 25px;
+    border-top: 2px solid #426052;
+    border-radius: 50%;
+  }
+
+  .lights i {
+    width: 10px;
+    height: 15px;
+    margin-top: 3px;
+    border-radius: 40% 40% 55% 55%;
+    background: #f2c363;
+    color: #f2c363;
+    box-shadow: 0 0 15px currentColor;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  .lights i:nth-child(3n+1) {
+    background: #e66d6d;
+    color: #e66d6d;
+    animation-delay: 1s;
+  }
+
+  .lights i:nth-child(3n+2) {
+    background: #7cdaa1;
+    color: #7cdaa1;
+    animation-delay: .5s;
+  }
+
+  @keyframes glow {
+    from { opacity: .65; }
+    to { opacity: 1; }
+  }
+
+  /* Анімований сніг */
+
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: .35;
+    background-image:
+      radial-gradient(circle, #fff 0 1px, transparent 1.6px),
+      radial-gradient(circle, #fff 0 1.5px, transparent 2px);
+    background-size: 113px 143px, 197px 233px;
+    animation: snowfall 23s linear infinite;
+  }
+
+  @keyframes snowfall {
+    to {
+      background-position: 60px 572px, -50px 699px;
+    }
+  }
+
+  /* Заголовок */
+
+  .year {
+    margin: 12px 0 8px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .23em;
+  }
+
+  h1 {
+    margin: 0 0 22px;
+    color: #fae3ba;
+    font: 900 clamp(32px, 7vw, 64px)/1.05 "Arial Black", system-ui, sans-serif;
+    letter-spacing: -.035em;
+    text-shadow: 0 3px #604527;
+  }
+
+  /* Групова фотографія */
+
+  .photo {
+    width: min(100%, 450px);
+    margin: 0 auto 24px;
+    padding: 6px;
+    border: 1px solid #c3a164;
+    border-radius: 12px;
+    background: #17271f;
+    box-shadow: 0 16px 45px #0007, 0 0 28px #b9944b1a;
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 7px;
+  }
+
+  h2 {
+    margin: 8px 0;
+    font-size: clamp(20px, 4vw, 30px);
+    letter-spacing: -.035em;
+  }
+
+  .lead {
+    margin: 8px 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* Картки челенджів */
+
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    text-align: left;
+  }
+
+  .tile {
+    --game-color: #ff7186;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 178px;
+    padding: 20px;
+    border: 1px solid #414c57;
+    border-top: 3px solid var(--game-color);
+    border-radius: 14px;
+    background: linear-gradient(150deg, #202b38, #121822);
+    box-shadow: 0 8px 22px #0005;
+    color: #fff;
+    text-decoration: none;
+    transition: transform .2s, border-color .2s, background .2s;
+  }
+
+  .tile.rust {
+    --game-color: #e6a16b;
+  }
+
+  .tile.chaos {
+    --game-color: #b69aff;
+  }
+
+  .tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--game-color);
+    background: linear-gradient(150deg, #293442, #171d29);
+  }
+
+  .tile:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+  }
+
+  .tile-tag {
+    color: var(--game-color);
+    font: 800 12px/1.4 system-ui, sans-serif;
+    letter-spacing: .07em;
+    overflow-wrap: anywhere;
+  }
+
+  .tile-title {
+    font: 900 clamp(19px, 2.7vw, 27px)/1.15 "Arial Black", system-ui, sans-serif;
+    letter-spacing: -.03em;
+  }
+
+  .tile-desc {
+    color: #afbbcb;
+    font-size: 13px;
+  }
+
+  .tile-go {
+    display: block;
+    margin-top: auto;
+    color: var(--game-color);
+    font-weight: 800;
+    font-size: 12px;
+  }
+
+  .foot {
+    margin: 30px 0 0;
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  /* Адаптація під телефони */
+
+  @media (max-width: 650px) {
+    .shell { padding-top: 40px; }
+    .photo { max-width: 360px; }
+
+    .tile-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .tile {
+      min-height: 132px;
+      padding: 16px;
+    }
+
+    .tile-title { font-size: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
 </head>
-<body class="landing">
+
+<body>
+
+<div class="snow" aria-hidden="true"></div>
+
 <main class="shell">
-  <div class="eyebrow">✦ CHRISTMAS SPECIAL ✦</div>
-  <h1>Gamer<br><span>Challenge</span></h1>
-  <p class="lead">Три гравці. Три випробування. Один секретний подарунок.</p>
-  <section class="tile-grid">
-    <a class="tile valorant" href="quizzes/valorant.html"><div class="tile-tag">NAZARIO</div><div class="tile-title">VALORANT</div><div class="tile-desc">Перевір свої знання агентів, карт і механік.</div><span class="tile-go">Відкрити випробування ↗</span></a>
-    <a class="tile rust" href="quizzes/rust.html"><div class="tile-tag">MQ</div><div class="tile-title">RUST</div><div class="tile-desc">Виживання, рейди, ресурси та будівництво.</div><span class="tile-go">Відкрити випробування ↗</span></a>
-    <a class="tile chaos" href="quizzes/gamer-mix.html"><div class="tile-tag">Bomboclat Artemus</div><div class="tile-title">GAMER CHAOS</div><div class="tile-desc">Deadlock, Project Zomboid, Tarkov і Серёга Пират.</div><span class="tile-go">Відкрити випробування ↗</span></a>
+
+  <div class="lights" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <p class="year">✦ CHRISTMAS 2026 ✦</p>
+
+  <h1>Банда негрів</h1>
+
+  <figure class="photo">
+    <img src="christmas-team.png"
+         width="1254"
+         height="1254"
+         alt="Четверо друзів у різдвяних костюмах">
+  </figure>
+
+  <h2>CHRISTMAS GAMER CHALLENGE</h2>
+
+  <p class="lead">
+    Три гравці. Три випробування. Три подарунки.
+  </p>
+
+  <section class="tile-grid" aria-label="Обери свій челендж">
+
+    <a class="tile valorant" href="quizzes/valorant.html">
+      <span class="tile-tag">NAZARIO</span>
+      <span class="tile-title">VALORANT</span>
+      <span class="tile-desc">10 питань</span>
+      <span class="tile-go">ПОЧАТИ ЧЕЛЕНДЖ →</span>
+    </a>
+
+    <a class="tile rust" href="quizzes/rust.html">
+      <span class="tile-tag">MQ</span>
+      <span class="tile-title">RUST</span>
+      <span class="tile-desc">10 питань</span>
+      <span class="tile-go">ПОЧАТИ ЧЕЛЕНДЖ →</span>
+    </a>
+
+    <a class="tile chaos" href="quizzes/gamer-mix.html">
+      <span class="tile-tag">Bomboclat Artemus</span>
+      <span class="tile-title">GAMER CHAOS</span>
+      <span class="tile-desc">10 питань</span>
+      <span class="tile-go">ПОЧАТИ ЧЕЛЕНДЖ →</span>
+    </a>
+
   </section>
-  <p class="foot">Обери своє завдання. Успіхів — вони тобі знадобляться.</p>
+
+  <p class="foot">З Різдвом, легенди! 🎄</p>
+
 </main>
-</body></html>
+
+</body>
+</html>
