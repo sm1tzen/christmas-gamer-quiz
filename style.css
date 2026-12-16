@@ -6,3 +6,201 @@ h1{font:900 clamp(48px,10vw,92px)/.95 Orbitron,sans-serif;text-align:center;lett
 .tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{min-height:260px;padding:24px;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;background:linear-gradient(145deg,#18243a,#101725);transition:.2s}.tile:hover{transform:translateY(-5px);border-color:#8193b2}.valorant{box-shadow:inset 0 3px #ff5364}.rust{box-shadow:inset 0 3px #d98a4b}.chaos{box-shadow:inset 0 3px #a58bff}.tile-tag{font:700 10px Orbitron;color:var(--muted);letter-spacing:.15em}.tile-title{font:800 clamp(22px,3vw,31px) Orbitron;margin:30px 0 10px}.tile-desc{font-size:13px;line-height:1.6;color:var(--muted)}.tile-go{margin-top:auto;padding-top:24px;color:var(--accent);font-size:12px;font-weight:700}.foot{text-align:center;color:#65748a;font-size:12px;margin-top:36px}
 .quiz-shell{width:min(100% - 30px,720px);margin:0 auto;padding:30px 0 60px}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:700 10px Orbitron;letter-spacing:.12em}.back{color:var(--muted);text-decoration:none}.game-label{font:800 clamp(28px,7vw,48px) Orbitron;margin:32px 0 8px}.intro{color:var(--muted);line-height:1.6}.panel{background:rgba(17,24,39,.92);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:24px;box-shadow:0 18px 50px #0005}.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}.progress{height:6px;background:#263247;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:var(--accent);transition:width .25s}.qnum{color:var(--accent);font:700 11px Orbitron;letter-spacing:.1em;margin:26px 0 10px}.question{font-size:21px;line-height:1.35;font-weight:800;margin:0 0 20px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;background:#182338;color:var(--text);border:1px solid #30415b;border-radius:12px;padding:14px 16px;font:600 14px Inter;cursor:pointer;transition:.15s}.answer:hover:not(:disabled){border-color:var(--accent);background:#202f47}.answer:disabled{cursor:default}.answer.correct{border-color:#72d99b;background:#17372d}.answer.wrong{border-color:#ff737e;background:#3a202b}.feedback{min-height:24px;margin-top:14px;font-size:13px;font-weight:700}.feedback.good{color:#72d99b}.feedback.bad{color:#ff8d98}.next,.unlock{border:0;border-radius:11px;padding:14px 18px;background:var(--accent);color:#111827;font:800 13px Inter;cursor:pointer;margin-top:18px}.next:disabled{opacity:.35;cursor:not-allowed}.result{text-align:center}.score{font:800 54px Orbitron;color:var(--accent);margin:14px 0}.result h2{font:800 26px Orbitron}.password-wrap{margin-top:28px;text-align:left;border-top:1px solid var(--line);padding-top:22px}.password-wrap label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}.password-row{display:flex;gap:8px}.password-row input{min-width:0;flex:1;background:#0b1220;border:1px solid #34445d;border-radius:10px;padding:13px;color:white;font:600 14px Inter}.password-row button{margin:0}.hidden{display:none!important}.unlocked{padding:18px;border:1px solid #72d99b;background:#143328;border-radius:12px;margin-top:18px}.unlocked strong{color:#9af0b7}.small{font-size:12px;color:var(--muted);line-height:1.5}
 @media(max-width:700px){.shell{padding-top:42px}.tile-grid{grid-template-columns:1fr}.tile{min-height:190px}.tile-title{margin:18px 0 8px}.panel{padding:18px}.question{font-size:19px}.password-row{flex-direction:column}}
+
+
+/* VALORANT THEME */
+
+body[data-quiz="valorant"] {
+  --bg: #101922;
+  --panel: #18242d;
+  --text: #f2eee8;
+  --muted: #a8b6bd;
+  --line: #40505b;
+  --accent: #ff5364;
+
+  background:
+    linear-gradient(122deg, transparent 74%,
+    #ff53640c 74%, #ff53640c 85%, transparent 85%),
+    repeating-linear-gradient(90deg, transparent 0 79px,
+    #a8b6bd08 79px 80px),
+    radial-gradient(ellipse at 10% 0%, #283640, #101922 65%);
+
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+body[data-quiz="valorant"] .quiz-shell {
+  width: min(100% - 36px, 790px);
+  padding: 32px 0 48px;
+}
+
+body[data-quiz="valorant"] .topline {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  gap: 12px;
+  font: 700 10px/1.5 Inter, sans-serif;
+  letter-spacing: .12em;
+}
+
+body[data-quiz="valorant"] .game-label {
+  text-align: left;
+  font: 900 clamp(38px, 10vw, 76px)/.95 Inter, sans-serif;
+  letter-spacing: -.065em;
+  margin: 40px 0 12px;
+  padding-left: 15px;
+  border-left: 6px solid var(--accent);
+}
+
+body[data-quiz="valorant"] .intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+body[data-quiz="valorant"] .panel {
+  position: relative;
+  background: #18242df5;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 0;
+  padding: 28px;
+  margin-top: 28px;
+  box-shadow: 8px 8px 0 #080c1055;
+}
+
+body[data-quiz="valorant"] .panel::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  clip-path: polygon(100% 0,100% 100%,0 100%);
+  pointer-events: none;
+}
+
+body[data-quiz="valorant"] .progress {
+  height: 5px;
+  background: #34434d;
+  border-radius: 0;
+}
+
+body[data-quiz="valorant"] .bar {
+  background: var(--accent);
+}
+
+body[data-quiz="valorant"] .qnum {
+  color: var(--accent);
+  font: 800 11px Inter, sans-serif;
+  letter-spacing: .14em;
+}
+
+body[data-quiz="valorant"] .question {
+  font-size: clamp(20px, 3.5vw, 27px);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  margin-bottom: 22px;
+}
+
+body[data-quiz="valorant"] .answer {
+  border: 1px solid #465762;
+  border-left: 3px solid #657782;
+  border-radius: 0;
+  padding: 15px 16px;
+  background: #111c24;
+  color: var(--text);
+  font: 600 14px/1.5 Inter, sans-serif;
+  min-height: 50px;
+  transition: .16s;
+}
+
+body[data-quiz="valorant"] .answer:hover:not(:disabled) {
+  background: #2c353e;
+  border-color: var(--accent);
+}
+
+body[data-quiz="valorant"] .answer.correct {
+  background: #163c35;
+  border-color: #70d9ac;
+}
+
+body[data-quiz="valorant"] .answer.wrong {
+  background: #49262e;
+  border-color: #ff8490;
+}
+
+body[data-quiz="valorant"] .feedback.good {
+  color: #83e6bb;
+}
+
+body[data-quiz="valorant"] .feedback.bad {
+  color: #ff9ba5;
+}
+
+body[data-quiz="valorant"] .next,
+body[data-quiz="valorant"] .unlock {
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: #101922;
+  min-height: 48px;
+  font-weight: 800;
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 0 100%
+  );
+}
+
+body[data-quiz="valorant"] .next {
+  width: 100%;
+}
+
+body[data-quiz="valorant"] .next:disabled {
+  background: #293740;
+  color: #a8b6bd;
+  border-color: #465762;
+  opacity: 1;
+}
+
+body[data-quiz="valorant"] .score {
+  font: 900 clamp(48px, 12vw, 78px)/1 Inter, sans-serif;
+  color: var(--accent);
+}
+
+body[data-quiz="valorant"] .password-row input,
+body[data-quiz="valorant"] .unlocked {
+  border-radius: 0;
+}
+
+body[data-quiz="valorant"] :is(button,input,a):focus-visible {
+  outline: 2px solid #f2eee8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  body[data-quiz="valorant"] .quiz-shell {
+    width: calc(100% - 28px);
+    padding-top: 20px;
+  }
+
+  body[data-quiz="valorant"] .panel {
+    padding: 19px 15px;
+    margin-top: 20px;
+  }
+
+  body[data-quiz="valorant"] .answer {
+    padding: 12px;
+  }
+
+  body[data-quiz="valorant"] .password-row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-quiz="valorant"] * {
+    transition: none !important;
+  }
+}
