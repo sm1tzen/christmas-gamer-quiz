@@ -180,18 +180,157 @@ function choose(i){
 $("next").addEventListener("click",()=>{
  if(current<data.questions.length-1){current++;render()}else showResult();
 });
-function showResult(){
- $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");
- $("bar").style.width="100%";$("finalScore").textContent=score+" / "+data.questions.length;
- let msg=score>=9?"Абсолютна легенда. Майже без шансів для суперників.":score>=7?"Сильний результат. Ти явно знаєш свою справу.":score>=5?"Непогано! Але є куди прокачуватися.":"Схоже, час повертатися на тренування.";
- $("resultMessage").textContent=msg;
+const endings = {
+  valorant: {
+    lines: [
+      "Хай буде щастя і кохання,",
+      "Хай здійсняться усі бажання.",
+      "А що ж найбільше хочеться красуні?"
+    ],
+    video: "../videos/valorant.mp4"
+  },
+  rust: {
+    lines: [
+      "Хай буде лут, хай здійсняться всі плани,",
+      "Хай розлітаються ворожі клани.",
+      "А що кричать тобі вони на світанні?"
+    ],
+    video: "../videos/rust.mp4"
+  },
+  mix: {
+    lines: [
+      "Бажаю щастя і добра,",
+      "Щоб доля щедрою була.",
+      "А наостанок, як годиться,",
+      "Китайський мудрець з тобою мудрістю поділиться…"
+    ],
+    video: "../videos/gamer-mix.mp4"
+  }
+};
+
+let resultShown = false;
+
+function showResult() {
+  if (resultShown) return;
+  resultShown = true;
+
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.remove("hidden");
+  $("bar").style.width = "100%";
+  $("finalScore").textContent =
+    score + " / " + data.questions.length;
+
+  $("resultMessage").textContent =
+    score >= 9 ? "Легендарний результат!"
+    : score >= 7 ? "Сильна гра!"
+    : score >= 5 ? "Хороший результат!"
+    : "Головне — участь. GG!";
+
+  const ending = endings[quizKey];
+  if (!ending) return;
+
+  const box = $("password")?.closest(".password-wrap")
+    || document.createElement("div");
+
+  if (!box.parentNode) {
+    $("resultPanel").appendChild(box);
+  }
+
+  box.replaceChildren();
+  box.className = "password-wrap";
+  box.style.textAlign = "center";
+
+  const poem = document.createElement("div");
+  poem.style.cssText =
+    "display:grid;gap:10px;margin:8px 0 20px;font-size:clamp(17px,4vw,21px);line-height:1.6;";
+  poem.setAttribute("aria-live", "polite");
+
+  const video = document.createElement("video");
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+  video.style.cssText =
+    "display:none;width:100%;max-height:430px;object-fit:contain;background:#080c10;border:1px solid var(--line);margin:16px auto;";
+
+  const play = document.createElement("button");
+  play.className = "next";
+  play.textContent = "▶ Відтворити відео";
+  play.hidden = true;
+
+  const fallback = document.createElement("p");
+  fallback.className = "small";
+  fallback.textContent = "Відео наразі недоступне.";
+  fallback.hidden = true;
+
+  const gift = document.createElement("p");
+  gift.textContent =
+    "🎄 З Різдвом! Твій подарунок чекає! 🎁";
+  gift.style.cssText =
+    "font-weight:800;font-size:clamp(20px,5vw,28px);color:var(--accent);margin:24px 0 8px;";
+  gift.hidden = true;
+
+  let failed = false;
+
+  const revealGift = () => {
+    gift.hidden = false;
+  };
+
+  video.addEventListener("ended", revealGift);
+
+  video.addEventListener("playing", () => {
+    play.hidden = true;
+  });
+
+  video.addEventListener("error", () => {
+    failed = true;
+    video.style.display = "none";
+    play.hidden = true;
+    fallback.hidden = false;
+    revealGift();
+  });
+
+  async function tryPlay() {
+    if (failed) return;
+
+    try {
+      await video.play();
+      play.hidden = true;
+    } catch {
+      if (!failed) play.hidden = false;
+    }
+  }
+
+  play.addEventListener("click", tryPlay);
+
+  box.append(poem, video, play, fallback, gift);
+
+  const reduceMotion =
+    typeof matchMedia === "function" &&
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const interval = reduceMotion ? 0 : 1200;
+
+  ending.lines.forEach((line, index) => {
+    setTimeout(() => {
+      const row = document.createElement("p");
+      row.textContent = line;
+      row.style.margin = "0";
+
+      if (index === ending.lines.length - 1) {
+        row.style.fontWeight = "800";
+        row.style.color = "var(--accent)";
+      }
+
+      poem.appendChild(row);
+    }, interval * index);
+  });
+
+  setTimeout(() => {
+    video.style.display = "block";
+    video.src = ending.video;
+    tryPlay();
+  }, interval * (ending.lines.length - 1)
+    + (reduceMotion ? 0 : 1000));
 }
-$("unlockBtn").addEventListener("click",()=>{
- const entered=$("password").value.trim();
- if(entered.toUpperCase()===data.password.toUpperCase()){
-  $("passwordError").textContent="";
-  $("unlocked").classList.remove("hidden");
-  $("giftText").textContent="🎁 Вітаємо! Ти розблокував свій різдвяний подарунок. Попроси організатора видати його тобі.";
- }else{$("passwordError").textContent="Неправильний код. Спробуй ще раз."}
-});
+
 render();
