@@ -230,23 +230,258 @@ rust: {
     }
   ]
 },
+ 
  mix: {
-  title:"GAMER CHAOS", subtitle:"Тут знання з різних ігор — єдина зброя.",
-  password:"CHAOS-2026",
-  questions:[
-   {q:"У Deadlock що потрібно збирати, щоб купувати предмети та посилювати героя?",a:["Souls","Scrap","Roubles","Credits"],c:0,e:"У Deadlock основна валюта для купівлі предметів і розвитку — Souls."},
-   {q:"У Deadlock що команда намагається знищити на ворожій базі?",a:["The Patron","The Recycler","The Tank","The Director"],c:0,e:"Головна ціль матчу — дістатися до ворожого Patron і знищити його."},
-   {q:"У Project Zomboid що означає фраза «This is how you died»?",a:["Назву режиму PvP","Гасло гри","Назву предмета","Повідомлення про баг"],c:1,e:"Це відоме гасло Project Zomboid."},
-   {q:"Який транспорт у Project Zomboid потребує пального та справних деталей, щоб нормально їздити?",a:["Автомобіль","Візок із супермаркету","Велосипед без модів","Жоден"],c:0,e:"Автомобілям потрібні пальне та справні компоненти."},
-   {q:"У Escape from Tarkov як називається валюта, яку часто скорочують як ₽?",a:["Євро","Долар","Рубль","Крона"],c:2,e:"₽ — символ російського рубля, однієї з валют у грі."},
-   {q:"Що означає успішно «евакуюватися» з рейду в Tarkov?",a:["Знайти босса","Дістатися до точки виходу й завершити рейд","Зібрати повний рюкзак","Загинути з цінним лутом"],c:1,e:"Потрібно дістатися активної точки виходу та завершити рейд."},
-   {q:"Який герой Deadlock має здібність, пов'язану з киданням бомби та вибухами?",a:["Dynamo","Abrams","Bebop","Kelvin"],c:2,e:"Bebop відомий своїми вибуховими здібностями, зокрема Sticky Bomb."},
-   {q:"Яка з цих речей у Project Zomboid найважливіша для довгого виживання?",a:["Постійно бігати","Їжа, вода, безпечне місце та обережність","Збирати лише прикраси","Ігнорувати втому"],c:1,e:"Виживання залежить від базових потреб, безпеки та планування."},
-   {q:"Питання про Серёгу Пирата: який його трек або відео ти впізнаєш із перших секунд?",a:["ВАРІАНТ A — замінити","ВАРІАНТ B — замінити","ВАРІАНТ C — замінити","ВАРІАНТ D — замінити"],c:0,e:"Це персональне питання — варіанти й правильну відповідь налаштуємо під те, що він слухає."},
-   {q:"Фінальне питання про Серёгу Пирата: яка фраза, пісня або мем найкраще асоціюється з його творчістю?",a:["ВАРІАНТ A — замінити","ВАРІАНТ B — замінити","ВАРІАНТ C — замінити","ВАРІАНТ D — замінити"],c:0,e:"Це ще одне персональне питання. Його краще зробити внутрішнім жартом."}
+  title: "GAMER CHAOS",
+  subtitle: "Тест на таланта",
+  questions: [
+   {
+    q: "Яку з цих абілок можна запарірувати звичайним натисканням F?",
+    a: ["Хук Бібопа", "Кулак Віскуса", "Ульту Леша", "Укус Шіва"],
+    c: 1,
+    e: "Навіть желешка може отримати по їбалу."
+   },
+   {
+    q: "Що збирає справжній талант на Антімага, поки тіма думає, що він фармить БФ?",
+    a: ["Мідос", "Дагер", "Радік", "Рапіру"],
+    c: 2,
+    e: "Ви просто не викупаєте його геніальний білд."
+   },
+   {
+    q: "Ой страшно бігать тут шось...",
+    a: ["Давай обійдемо", "Та не очкуй", "Я тоже чую когось", "Тихо, я шось чув"],
+    c: 1,
+    e: "Та не очкуй 😂",
+    image: "../videos/tarkov-meme.webp",
+    video: "../videos/tarkov-meme.mp4",
+    retry: true
+   },
+   {
+    q: "Тебе вбили на Лабі, але ніхто не залутав твою застраховану снарягу. Що поверне Прапор?",
+    a: ["Тільки пушку", "Все, крім броні", "Все застраховане", "Ніхуя"],
+    c: 3,
+    e: "Дякуємо за фінансову підтримку Прапора."
+   },
+   {
+    q: "Що відбувається з об’єктами, які потрапляють під купол Кельвіна?",
+    a: ["Отримують подвійний урон", "Стають невразливими", "Починають відновлювати ХП", "Купол на них не впливає"],
+    c: 1,
+    e: "Кельвін знову засейвив ворожу базу. GG."
+   },
+   {
+    q: "З ким Сірьога записав трек «Зомби апокалипсис»?",
+    a: ["Mzlff", "Lida", "Слава КПСС", "qeqoqeq"],
+    c: 3,
+    e: "Офіційний саундтрек до вашої наступної катки в Зомбоід."
+   },
+   {
+    q: "Тебе вкусив зомбак. Ти продезінфікував рану, перев’язав її та наївся антибіотиків. Які твої шанси вижити зі стандартними налаштуваннями?",
+    a: ["0%", "7%", "25%", "50%"],
+    c: 0,
+    e: "This is how you died. Починай створювати нового персонажа."
+   },
+   {
+    q: "Яка з цих дій підвищує карму Дикого?",
+    a: ["Вбити мирного бота-Дикого", "Вбити боса", "Вбити Дикого-зрадника", "Вбити його охоронця"],
+    c: 2,
+    e: "Чікі-брикі, Скупщик тобою пишається."
+   },
+   {
+    q: "Що відновлює друга абілка Динамо у своїй актуальній версії?",
+    a: ["Патрони", "Стаміну", "Здоров’я", "Кулдаун ульти"],
+    c: 1,
+    e: "Якщо вибрав патрони — пора читати патчноути."
+   },
+   {
+    q: "Ім’я якого голлівудського актора Сірьога Пірат використав у назві свого треку?",
+    a: ["Джекі Чан", "Бред Пітт", "Том Круз", "Рассел Кроу"],
+    c: 3,
+    e: "Вітаю, ти офіційно сертифікований талант."
+   }
   ]
  }
 };
+
+let quizKey = document.body.dataset.quiz;
+let data = quizData[quizKey];
+let current = 0, score = 0, locked = false;
+
+const $ = id => document.getElementById(id);
+
+$("gameTitle").textContent = data.title;
+$("introText").textContent = data.subtitle;
+$("total").textContent = data.questions.length;
+
+let questionMedia = null;
+
+function clearQuestionMedia() {
+ if (!questionMedia) return;
+ const video = questionMedia.querySelector("video");
+ if (video) video.pause();
+ questionMedia.remove();
+ questionMedia = null;
+}
+
+function showQuestionImage(item) {
+ if (!item.image) return;
+
+ questionMedia = document.createElement("div");
+ questionMedia.style.cssText = "width:100%;margin:0 0 16px;";
+
+ const img = document.createElement("img");
+ img.src = item.image;
+ img.alt = "Кадр з вашого мема у Tarkov";
+ img.style.cssText = "display:block;width:100%;height:auto;max-height:400px;object-fit:contain;border-radius:8px;background:#080c10;";
+
+ img.addEventListener("error", () => {
+  const note = document.createElement("p");
+  note.textContent = "Картинка наразі недоступна.";
+  img.replaceWith(note);
+ });
+
+ questionMedia.appendChild(img);
+ $("answers").before(questionMedia);
+}
+
+function playQuestionVideo(item) {
+ const media = questionMedia;
+ const video = document.createElement("video");
+
+ video.controls = true;
+ video.playsInline = true;
+ video.muted = false;
+ video.preload = "auto";
+ video.style.cssText = "display:block;width:100%;max-height:430px;object-fit:contain;background:#080c10;border-radius:8px;";
+ video.setAttribute("aria-label", "Відео з локальним мемом");
+
+ const note = document.createElement("p");
+ note.className = "small";
+ note.hidden = true;
+
+ const finish = () => {
+  if (questionMedia !== media) return;
+  $("next").hidden = false;
+  $("next").disabled = false;
+ };
+
+ $("next").hidden = true;
+ $("next").disabled = true;
+
+ video.addEventListener("ended", finish);
+
+ video.addEventListener("playing", () => {
+  note.hidden = true;
+ });
+
+ video.addEventListener("error", () => {
+  if (questionMedia !== media) return;
+  video.hidden = true;
+  video.style.display = "none";
+  note.textContent = "Відео наразі недоступне. Можна перейти далі.";
+  note.hidden = false;
+  finish();
+ });
+
+ media.replaceChildren(video, note);
+ video.src = item.video;
+
+ video.play().catch(() => {
+  if (questionMedia !== media || video.error) return;
+  note.textContent = "Натисни ▶, щоб запустити відео зі звуком.";
+  note.hidden = false;
+ });
+}
+
+if (quizKey === "mix") {
+ const hint = document.querySelector(".quiz-shell > .small");
+ if (hint) {
+  hint.textContent = "Відповіді перевіряються одразу. На питанні з мемом можна спробувати ще раз.";
+ }
+}
+
+function render() {
+ clearQuestionMedia();
+ $("next").hidden = false;
+
+ const item = data.questions[current];
+ locked = false;
+
+ $("current").textContent = current + 1;
+ $("scoreNow").textContent = score;
+ $("bar").style.width = (current / data.questions.length * 100) + "%";
+ $("qnum").textContent = `QUESTION ${String(current + 1).padStart(2, "0")} / 10`;
+ $("question").textContent = item.q;
+
+ showQuestionImage(item);
+
+ $("answers").innerHTML = "";
+
+ item.a.forEach((answer, i) => {
+  const b = document.createElement("button");
+  b.className = "answer";
+  b.textContent = String.fromCharCode(65 + i) + ". " + answer;
+  b.addEventListener("click", () => choose(i));
+  $("answers").appendChild(b);
+ });
+
+ $("feedback").textContent = "";
+ $("feedback").className = "feedback";
+ $("next").disabled = true;
+ $("next").textContent =
+  current === data.questions.length - 1
+  ? "Показати результат"
+  : "Наступне питання";
+}
+
+function choose(i) {
+ if (locked) return;
+
+ const item = data.questions[current];
+ const buttons = [...$("answers").children];
+
+ if (item.retry && i !== item.c) {
+  buttons[i].disabled = true;
+  buttons[i].classList.add("wrong");
+
+  $("feedback").textContent = "✕ Не канон, давай ще раз.";
+  $("feedback").className = "feedback bad";
+  return;
+ }
+
+ locked = true;
+
+ buttons.forEach((b, n) => {
+  b.disabled = true;
+  if (n === item.c) b.classList.add("correct");
+  else if (n === i) b.classList.add("wrong");
+ });
+
+ if (i === item.c) {
+  score++;
+  $("feedback").textContent = "✓ Правильно! " + item.e;
+  $("feedback").className = "feedback good";
+ } else {
+  $("feedback").textContent = "✕ Не цього разу. " + item.e;
+  $("feedback").className = "feedback bad";
+ }
+
+ $("scoreNow").textContent = score;
+
+ if (item.video && i === item.c) {
+  playQuestionVideo(item);
+ } else {
+  $("next").disabled = false;
+ }
+}
+
+$("next").addEventListener("click", () => {
+ if (current < data.questions.length - 1) {
+  current++;
+  render();
+ } else {
+  showResult();
+ }
+});
 
 let quizKey = document.body.dataset.quiz;
 let data = quizData[quizKey];
