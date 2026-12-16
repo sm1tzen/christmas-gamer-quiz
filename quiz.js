@@ -483,39 +483,6 @@ $("next").addEventListener("click", () => {
  }
 });
 
-let quizKey = document.body.dataset.quiz;
-let data = quizData[quizKey];
-let current = 0, score = 0, locked = false;
-const $ = id => document.getElementById(id);
-$("gameTitle").textContent = data.title;
-$("introText").textContent = data.subtitle;
-$("total").textContent = data.questions.length;
-function render(){
- const item=data.questions[current]; locked=false;
- $("current").textContent=current+1;
- $("scoreNow").textContent=score;
- $("bar").style.width=(current/data.questions.length*100)+"%";
- $("qnum").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / 10`;
- $("question").textContent=item.q;
- $("answers").innerHTML="";
- item.a.forEach((answer,i)=>{
-  const b=document.createElement("button"); b.className="answer"; b.textContent=String.fromCharCode(65+i)+". "+answer;
-  b.addEventListener("click",()=>choose(i)); $("answers").appendChild(b);
- });
- $("feedback").textContent=""; $("feedback").className="feedback";
- $("next").disabled=true; $("next").textContent=current===data.questions.length-1?"Показати результат":"Наступне питання";
-}
-function choose(i){
- if(locked)return; locked=true;
- const item=data.questions[current], buttons=[...$("answers").children];
- buttons.forEach((b,n)=>{b.disabled=true;if(n===item.c)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});
- if(i===item.c){score++;$("feedback").textContent="✓ Правильно! "+item.e;$("feedback").className="feedback good"}
- else{$("feedback").textContent="✕ Не цього разу. "+item.e;$("feedback").className="feedback bad"}
- $("scoreNow").textContent=score;$("next").disabled=false;
-}
-$("next").addEventListener("click",()=>{
- if(current<data.questions.length-1){current++;render()}else showResult();
-});
 const endings = {
   valorant: {
     lines: [
